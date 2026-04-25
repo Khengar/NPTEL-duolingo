@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Quiz App</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div id="app-container">
+
+    <!-- MENU -->
+    <div id="menu-screen" class="screen active">
+        <h1>Select Mode</h1>
+
+        <button class="duo-btn primary" onclick="startQuiz('module')">
+            Module by Module
+        </button>
+
+        <button class="duo-btn secondary" onclick="startQuiz('complete')">
+            Complete Test (NPTEL)
+        </button>
+
+        <!-- HARD-CODED MODULE SELECT -->
+        <select id="module-select" class="duo-btn secondary" style="display:none;">
+            <option value="">Select Module</option>
+            <option value="1">Week 1</option>
+            <option value="2">Week 2</option>
+            <option value="3">Week 3</option>
+            <option value="4">Week 4</option>
+            <option value="5">Week 5</option>
+            <option value="6">Week 6</option>
+            <option value="7">Week 7</option>
+            <option value="8">Week 8</option>
+            <option value="9">Week 9</option>
+            <option value="10">Week 10</option>
+            <option value="11">Week 11</option>
+            <option value="12">Week 12</option>
+        </select>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="quiz-screen" class="screen">
+        <div class="top-bar">
+            <button class="icon-btn" onclick="returnToMenu()">✕</button>
+
+            <div class="progress-bar-container">
+                <div id="progress-bar"></div>
+            </div>
+
+            <button class="icon-btn" onclick="copyToLLM()">📋</button>
+        </div>
+
+        <div class="question-container">
+            <h2 id="question-text">Loading...</h2>
+            <div id="options-grid"></div>
+        </div>
+
+        <div class="bottom-bar">
+            <button id="action-btn" class="duo-btn disabled" disabled>Check</button>
+        </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="results-screen" class="screen">
+        <h1>Lesson Complete!</h1>
+        <h2 id="score-text"></h2>
+        <button class="duo-btn primary" onclick="returnToMenu()">Continue</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

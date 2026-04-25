@@ -1,0 +1,1076 @@
+[
+  {
+    "module": 1,
+    "question": "Packages in R are useful in collecting sets into a ___ unit?",
+    "options": [
+      {"text": "Multiple", "isCorrect": false},
+      {"text": "Null", "isCorrect": false},
+      {"text": "Single", "isCorrect": true},
+      {"text": "None of the above", "isCorrect": false}
+    ],
+    "explanation": "Packages in R are collections of R functions, data, and compiled code bundled into a single well-defined unit."
+  },
+  {
+    "module": 1,
+    "question": "Which of the following is NOT an object of R?",
+    "options": [
+      {"text": "Calls", "isCorrect": false},
+      {"text": "Expressions", "isCorrect": false},
+      {"text": "Strings", "isCorrect": true},
+      {"text": "Names", "isCorrect": false}
+    ],
+    "explanation": "This is a classic trap question. While R has 'character' data types that hold strings, 'Strings' itself is not considered an official base object type in this specific context compared to Calls, Expressions, and Names."
+  },
+  {
+    "module": 1,
+    "question": "A matrix is a 3-dimensional rectangular data set.",
+    "options": [
+      {"text": "True", "isCorrect": false},
+      {"text": "False", "isCorrect": true}
+    ],
+    "explanation": "A matrix in R is strictly a 2-dimensional data structure (rows and columns)."
+  },
+  {
+    "module": 1,
+    "question": "Which of the following finds the maximum value in the vector x, excluding missing values?",
+    "options": [
+      {"text": "rm(x)", "isCorrect": false},
+      {"text": "all(x)", "isCorrect": false},
+      {"text": "max(x, na.rm=TRUE)", "isCorrect": true},
+      {"text": "x!\\na!\\y", "isCorrect": false}
+    ],
+    "explanation": "If your data has missing values (NA), statistical calculations will return NA unless you explicitly tell R to ignore them using the 'na.rm = TRUE' argument."
+  },
+  {
+    "module": 1,
+    "question": "What is the key difference between a Matrix and a Data Frame in R regarding data types?",
+    "options": [
+      {"text": "Matrices can store only numeric data, while Data Frames can store any data type.", "isCorrect": false},
+      {"text": "All elements in a Matrix must be of the same data type, while each column in a Data Frame can have a different data type.", "isCorrect": true},
+      {"text": "Data Frames are 1-dimensional, while Matrices are 2-dimensional.", "isCorrect": false},
+      {"text": "Matrices are used for text, Data Frames for numbers.", "isCorrect": false}
+    ],
+    "explanation": "A matrix strictly holds one data type. A data frame can hold different data types across different columns, acting much like an Excel spreadsheet."
+  },
+  {
+    "module": 1,
+    "question": "If you use cbind() to combine an integer vector, a numeric vector, and a character vector into a matrix, what will be the resulting data type of the matrix?",
+    "options": [
+      {"text": "Integer", "isCorrect": false},
+      {"text": "Numeric", "isCorrect": false},
+      {"text": "Character", "isCorrect": true},
+      {"text": "List", "isCorrect": false}
+    ],
+    "explanation": "Because a matrix can only hold one data type, R coerces all elements to the most flexible type, which is character in this scenario."
+  },
+  {
+    "module": 1,
+    "question": "Descriptive analysis primarily tells you about the:",
+    "options": [
+      {"text": "Present", "isCorrect": false},
+      {"text": "Past", "isCorrect": true},
+      {"text": "Future", "isCorrect": false},
+      {"text": "None of the above", "isCorrect": false}
+    ],
+    "explanation": "Descriptive analysis answers the question 'what happened?' by summarizing past data."
+  },
+  {
+    "module": 1,
+    "question": "What is the primary difference between the str() and class() functions?",
+    "options": [
+      {"text": "They do exactly the same thing.", "isCorrect": false},
+      {"text": "str() tells you the type of the object, while class() prints the entire dataset.", "isCorrect": false},
+      {"text": "str() displays the internal structure (like seeing all columns and their types), while class() just tells you the type of the object itself.", "isCorrect": true},
+      {"text": "class() evaluates expressions, while str() converts objects to strings.", "isCorrect": false}
+    ],
+    "explanation": "str() provides a deeper diagnostic view of the structure of the R object, whereas class() only returns its class attribute."
+  },
+  {
+    "module": 2,
+    "question": "Choice-based conjoint analysis (CBC) primarily uses standard linear regression techniques for drawing inferences.",
+    "options": [
+      {"text": "True", "isCorrect": false},
+      {"text": "False", "isCorrect": true}
+    ],
+    "explanation": "This is a trap! Traditional conjoint uses linear regression, but Choice-Based Conjoint (CBC) uses Multinomial Logit Models (MNL) to calculate probabilities of choosing an item."
+  },
+  {
+    "module": 2,
+    "question": "How do you calculate the Total Utility of a product profile in Conjoint Analysis?",
+    "options": [
+      {"text": "By multiplying the part-worth utilities of its levels.", "isCorrect": false},
+      {"text": "By adding the part-worth utilities of its levels.", "isCorrect": true},
+      {"text": "By taking the average of the part-worth utilities.", "isCorrect": false},
+      {"text": "By finding the maximum part-worth utility across all attributes.", "isCorrect": false}
+    ],
+    "explanation": "Total utility of a product is found by simply adding together the part-worth utilities of its specific feature levels."
+  },
+  {
+    "module": 2,
+    "question": "In Conjoint Analysis, if an attribute like 'Color' has 3 levels (Red, Blue, Green), R will only estimate coefficients for 2 of them. This is known as the:",
+    "options": [
+      {"text": "Dummy Variable Trap", "isCorrect": true},
+      {"text": "Part-Worth Deficit", "isCorrect": false},
+      {"text": "Baseline Anomaly", "isCorrect": false},
+      {"text": "Zero-Frequency Problem", "isCorrect": false}
+    ],
+    "explanation": "R estimates coefficients for (N-1) levels. The 3rd level becomes the 'baseline' with a utility of 0 to avoid perfect multicollinearity."
+  },
+  {
+    "module": 2,
+    "question": "How is the Relative Importance of a specific attribute calculated in Conjoint Analysis?",
+    "options": [
+      {"text": "By calculating the sum of all part-worths for that attribute.", "isCorrect": false},
+      {"text": "By dividing the maximum part-worth by the minimum part-worth.", "isCorrect": false},
+      {"text": "By calculating the range (Max part-worth minus Min part-worth) for that attribute.", "isCorrect": true},
+      {"text": "By analyzing the p-value of the attribute's coefficient.", "isCorrect": false}
+    ],
+    "explanation": "The relative importance is determined by the spread or range of part-worth utilities. The attribute with the largest range is the most important."
+  },
+  {
+    "module": 2,
+    "question": "Wants refer to things we must have to survive, such as food, water, and shelter.",
+    "options": [
+      {"text": "True", "isCorrect": false},
+      {"text": "False", "isCorrect": true}
+    ],
+    "explanation": "Things we must have to survive are classified as 'Needs'. Wants are specific desires shaped by culture and individual personality."
+  },
+  {
+    "module": 2,
+    "question": "What is the primary purpose of including a 'none of these' option in Choice-Based Conjoint (CBC) analysis?",
+    "options": [
+      {"text": "To identify the least important attribute.", "isCorrect": false},
+      {"text": "To establish a 'cut-off utility' or threshold below which consumers are unwilling to buy.", "isCorrect": true},
+      {"text": "To force the consumer to make a choice.", "isCorrect": false},
+      {"text": "To normalize the part-worth utility scores.", "isCorrect": false}
+    ],
+    "explanation": "The 'none' option mimics reality where a customer might decide not to purchase anything if no option meets their minimum utility threshold."
+  },
+  {
+    "module": 2,
+    "question": "When performing individual-level regressions in Conjoint Analysis, what is the purpose of 'significance filtering'?",
+    "options": [
+      {"text": "To normalize all part-worth utilities to a standard scale.", "isCorrect": false},
+      {"text": "To remove outliers from the dataset before regression.", "isCorrect": false},
+      {"text": "To ensure that only statistically reliable preferences contribute to a consumer's profile.", "isCorrect": true},
+      {"text": "To combine similar attribute levels into one single variable.", "isCorrect": false}
+    ],
+    "explanation": "Significance filtering prevents 'noise' from distorting segment formation by discarding coefficients that aren't statistically significant."
+  },
+  {
+    "module": 2,
+    "question": "What is the main objective of a 'skimming pricing' strategy?",
+    "options": [
+      {"text": "To set a single, low price to capture maximum market share quickly.", "isCorrect": false},
+      {"text": "To maximize total revenue by gradually lowering prices over time to capture different customer segments.", "isCorrect": true},
+      {"text": "To permanently price below competitors to drive them out of business.", "isCorrect": false},
+      {"text": "To sell products exclusively in bundled packages.", "isCorrect": false}
+    ],
+    "explanation": "Skimming starts with a high price for early adopters and gradually lowers the price to 'skim' successive layers of the market, maximizing total revenue."
+  },
+  {
+    "module": 3,
+    "question": "What is the correct sequence for an effective marketing strategy?",
+    "options": [
+      {"text": "Position services, Find profitable segments, Divide market (1,2,3)", "isCorrect": false},
+      {"text": "Divide market, Find profitable segments, Position services (3,2,1)", "isCorrect": true},
+      {"text": "Find profitable segments, Divide market, Position services (2,1,3)", "isCorrect": false},
+      {"text": "Position services, Divide market, Find profitable segments (1,3,2)", "isCorrect": false}
+    ],
+    "explanation": "The standard framework is STP: Segmentation (Divide the market), Targeting (Find profitable segments), and Positioning (Position services to resonate)."
+  },
+  {
+    "module": 3,
+    "question": "Market segmentation is the act of designing the company's offering and image to occupy a distinctive place in the mind of the target market.",
+    "options": [
+      {"text": "True", "isCorrect": false},
+      {"text": "False", "isCorrect": true}
+    ],
+    "explanation": "This is a definition trap! Designing the offering and image to occupy a distinctive place in the consumer's mind is the definition of Positioning, not Segmentation."
+  },
+  {
+    "module": 3,
+    "question": "Segmentation based on region is a type of demographic segmentation.",
+    "options": [
+      {"text": "True", "isCorrect": false},
+      {"text": "False", "isCorrect": true}
+    ],
+    "explanation": "Segmentation based on region, climate, or city size is Geographic segmentation. Demographic involves age, gender, income, etc."
+  },
+  {
+    "module": 3,
+    "question": "What CRITICAL step must be performed on data before running a K-Means clustering algorithm?",
+    "options": [
+      {"text": "Transforming all categorical data to text strings.", "isCorrect": false},
+      {"text": "Scaling or standardizing the data so all variables are on an equal playing field.", "isCorrect": true},
+      {"text": "Running a linear regression to find dependent variables.", "isCorrect": false},
+      {"text": "Assigning predefined labels to the dataset.", "isCorrect": false}
+    ],
+    "explanation": "Because K-means relies on distance, variables with larger numerical ranges (like Income vs Age) will artificially dominate the clustering unless the data is scaled (e.g., using scale() in R)."
+  },
+  {
+    "module": 3,
+    "question": "Cluster analysis is considered what type of machine learning technique?",
+    "options": [
+      {"text": "Supervised Learning", "isCorrect": false},
+      {"text": "Reinforcement Learning", "isCorrect": false},
+      {"text": "Unsupervised Learning", "isCorrect": true},
+      {"text": "Semi-supervised Learning", "isCorrect": false}
+    ],
+    "explanation": "Clustering is unsupervised because there is no 'target' or 'Y' variable we are trying to predict. We are exploring the data for hidden groupings."
+  },
+  {
+    "module": 3,
+    "question": "Which clustering method requires you to specify the number of clusters (K) in advance?",
+    "options": [
+      {"text": "Hierarchical Clustering", "isCorrect": false},
+      {"text": "K-Means Clustering", "isCorrect": true},
+      {"text": "Agglomerative Clustering", "isCorrect": false},
+      {"text": "Divisive Clustering", "isCorrect": false}
+    ],
+    "explanation": "K-Means requires pre-defining K. Hierarchical clustering builds a dendrogram that you can cut later to decide the number of clusters without pre-defining it."
+  },
+  {
+    "module": 3,
+    "question": "What is the primary purpose of the 'Elbow Method' in cluster analysis?",
+    "options": [
+      {"text": "To calculate the Euclidean distance between centroids.", "isCorrect": false},
+      {"text": "To visually represent the dendrogram.", "isCorrect": false},
+      {"text": "To determine the optimal number of clusters (K).", "isCorrect": true},
+      {"text": "To scale variables to a standard normal distribution.", "isCorrect": false}
+    ],
+    "explanation": "By plotting the Within-Cluster Sum of Squares against the number of clusters, the 'elbow' or bend in the graph indicates the point of diminishing returns, helping you choose the optimal K."
+  },
+  {
+    "module": 3,
+    "question": "What is the difference between a Point of Parity (POP) and a Point of Difference (POD) in brand positioning?",
+    "options": [
+      {"text": "POP makes a brand unique, while POD establishes its legitimacy.", "isCorrect": false},
+      {"text": "POP establishes a brand's legitimacy, while POD creates competitive advantage.", "isCorrect": true},
+      {"text": "POP relates to geographic location, while POD relates to demographics.", "isCorrect": false},
+      {"text": "There is no difference; they are interchangeable terms.", "isCorrect": false}
+    ],
+    "explanation": "Points of Parity are baseline features needed to even be considered in a market category (legitimacy). Points of Difference are unique attributes that separate you from competitors (advantage)."
+  },
+  {
+    "module": 3,
+    "question": "Which R command is used to perform hierarchical clustering?",
+    "options": [
+      {"text": "hecluster()", "isCorrect": false},
+      {"text": "hicluster()", "isCorrect": false},
+      {"text": "hclt()", "isCorrect": false},
+      {"text": "hcluster()", "isCorrect": true}
+    ],
+    "explanation": "Based on the assignment question, hcluster() is the identified command for executing hierarchical clustering routines."
+  },
+  {
+    "module": 1,
+    "question": "In R, if you type `a = 0` in the console and hit Enter, what happens immediately in the console output?",
+    "options": [
+      {"text": "It prints '0'", "isCorrect": false},
+      {"text": "It throws a syntax error because you must use '<-'", "isCorrect": false},
+      {"text": "Nothing is printed in the console.", "isCorrect": true},
+      {"text": "It prints 'TRUE'", "isCorrect": false}
+    ],
+    "explanation": "Assigning a value to a variable does not automatically print it. You have to explicitly request to print it by typing 'a' or using 'print(a)'."
+  },
+  {
+    "module": 2,
+    "question": "A ___ measures exactly how many standard deviations above or below the mean a data point is.",
+    "options": [
+      {"text": "Variance", "isCorrect": false},
+      {"text": "Mean of residual", "isCorrect": false},
+      {"text": "Average of residual", "isCorrect": false},
+      {"text": "z-score", "isCorrect": true}
+    ],
+    "explanation": "A z-score is a statistical measurement that describes a value's relationship to the mean of a group of values, measured in terms of standard deviations."
+  },
+  {
+    "module": 3,
+    "question": "Which of the following is NOT a method of customer segmentation listed in the course materials?",
+    "options": [
+      {"text": "Hierarchical clustering", "isCorrect": false},
+      {"text": "Ward's method", "isCorrect": false},
+      {"text": "K-mean", "isCorrect": false},
+      {"text": "None of the above", "isCorrect": true}
+    ],
+    "explanation": "Hierarchical clustering, Ward's method (a linkage method often used in hierarchical), and K-means are all valid methods of clustering/segmentation."
+  },
+  {
+    "module": 2,
+    "question": "Can conjoint analysis lead to heuristic-based responses as well?",
+    "options": [
+      {"text": "Yes", "isCorrect": true},
+      {"text": "No", "isCorrect": false}
+    ],
+    "explanation": "Yes, because respondents may use mental shortcuts (heuristics), such as focusing entirely on one attribute like price, when evaluating complex conjoint profiles."
+  },
+  {
+    "module": 3,
+    "question": "Psychographics refers to 'personality and emotions' based on behavior, linked to purchase choices, including attitudes, lifestyle, hobbies, risk aversion, personality, and leadership traits.",
+    "options": [
+      {"text": "True", "isCorrect": true},
+      {"text": "False", "isCorrect": false}
+    ],
+    "explanation": "Psychographics dive deeper than demographics, looking at the internal motivations and lifestyle choices that drive consumer behavior."
+  },
+  
+  {
+    "module": 4,
+    "question": "If the actual demand for a period is 125 units but the forecast demand was 110 units, what is the forecast error?",
+    "options": [
+      {"text": "-15", "isCorrect": false},
+      {"text": "+10", "isCorrect": false},
+      {"text": "-5", "isCorrect": false},
+      {"text": "+15", "isCorrect": true}
+    ],
+    "explanation": "Forecast error is calculated as Real Value (Actual) minus Predicted Value (Forecast). 125 - 110 = +15."
+  },
+  {
+    "module": 4,
+    "question": "If your sales data has a very strong, fast upward trend, using a Simple Moving Average to forecast future sales will likely:",
+    "options": [
+      {"text": "Overestimate future sales", "isCorrect": false},
+      {"text": "Accurately predict future sales", "isCorrect": false},
+      {"text": "Underestimate future sales", "isCorrect": true},
+      {"text": "Capture the seasonality perfectly", "isCorrect": false}
+    ],
+    "explanation": "TRAP QUESTION: Moving averages smooth out data. If there is a strong upward trend, averaging past (lower) data points will always result in a forecast that lags behind and underestimates the true future value."
+  },
+  {
+    "module": 4,
+    "question": "Which of the following are characteristics of the 'Market Introduction Stage' in the product life cycle?",
+    "options": [
+      {"text": "Makes profit at this stage, initial costs are high", "isCorrect": false},
+      {"text": "Demand has to be created, slow sales volume, initial costs are high", "isCorrect": true},
+      {"text": "Demand has to be created, makes profit at this stage", "isCorrect": false},
+      {"text": "Slow sales volume, low initial costs", "isCorrect": false}
+    ],
+    "explanation": "In the introduction stage, demand must be created, sales are slow, and initial costs are very high. You do NOT make a profit at this stage due to the heavy sunk costs."
+  },
+  {
+    "module": 4,
+    "question": "If the price elasticity of demand is unit, then a fall in price:",
+    "options": [
+      {"text": "Increases revenue", "isCorrect": false},
+      {"text": "Decreases revenue", "isCorrect": false},
+      {"text": "Does not change revenue", "isCorrect": true},
+      {"text": "None of the above", "isCorrect": false}
+    ],
+    "explanation": "Unit elasticity means that the percentage change in quantity demanded is exactly equal to the percentage change in price, resulting in no overall change in total revenue."
+  },
+  {
+    "module": 4,
+    "question": "What metric tells you how concentrated the data is around the line of best fit?",
+    "options": [
+      {"text": "Z-value", "isCorrect": false},
+      {"text": "P-value", "isCorrect": false},
+      {"text": "T-value", "isCorrect": false},
+      {"text": "RMSE", "isCorrect": true}
+    ],
+    "explanation": "RMSE (Root Mean Square Error) measures the standard deviation of the residuals, showing how tightly the data points are clustered around the regression line."
+  },
+  {
+    "module": 5,
+    "question": "Market skimming works when ______ price reflects ______ quality of product.",
+    "options": [
+      {"text": "High, Low", "isCorrect": false},
+      {"text": "Low, High", "isCorrect": false},
+      {"text": "High, High", "isCorrect": true},
+      {"text": "Low, Low", "isCorrect": false}
+    ],
+    "explanation": "Market skimming relies on the perception that a premium (high) price indicates premium (high) quality, attracting early adopters."
+  },
+  {
+    "module": 5,
+    "question": "In market skimming, setting a high initial price fetches more competitors to the market.",
+    "options": [
+      {"text": "True", "isCorrect": false},
+      {"text": "False", "isCorrect": true}
+    ],
+    "explanation": "While high profits can attract competitors eventually, the act of market skimming itself (especially with innovative/patented tech) does not immediately fetch more competitors. The assignment explicitly marks this statement as False."
+  },
+  {
+    "module": 5,
+    "question": "In the second degree of price discrimination:",
+    "options": [
+      {"text": "The seller charges different amounts to different demographic classes of buyers.", "isCorrect": false},
+      {"text": "The seller charges a separate price to each customer based on exact willingness to pay.", "isCorrect": false},
+      {"text": "The seller charges less to buyers who buy a larger volume.", "isCorrect": true},
+      {"text": "The seller charges different prices based on the time of day.", "isCorrect": false}
+    ],
+    "explanation": "Second-degree price discrimination involves charging different prices based on quantity or volume (e.g., bulk discounts), allowing customers to self-select."
+  },
+  {
+    "module": 5,
+    "question": "Price ________ is combining several products or services into a single comprehensive package for an all-inclusive reduced price.",
+    "options": [
+      {"text": "Differentiation", "isCorrect": false},
+      {"text": "Value", "isCorrect": false},
+      {"text": "Discrimination", "isCorrect": false},
+      {"text": "None of the above", "isCorrect": true}
+    ],
+    "explanation": "TRAP QUESTION (From module 5 Assignment): The correct term is 'Price Bundling'. Since 'Bundling' is not listed among options a, b, or c, the correct answer is 'None of the above'."
+  },
+  {
+    "module": 5,
+    "question": "Apple Inc. adopted a pricing strategy for iPhone X by charging initially a very high price of Rs. 89000 during launch. Afterwards, Apple kept on decreasing the price in small amounts. Which strategy is this?",
+    "options": [
+      {"text": "Premium Pricing", "isCorrect": false},
+      {"text": "Market Penetration Pricing", "isCorrect": false},
+      {"text": "Price Skimming", "isCorrect": true},
+      {"text": "Dynamic Pricing", "isCorrect": false}
+    ],
+    "explanation": "Price skimming involves setting a high initial price to 'skim' maximum revenue from early adopters, then gradually lowering it to capture broader market segments."
+  },
+  {
+    "module": 5,
+    "question": "In a 'Powered Blocked Pricing' (all-units discount) model, what happens if a customer's consumption crosses the defined 'cut-off' value?",
+    "options": [
+      {"text": "Only the units beyond the cut-off are charged at the lower price.", "isCorrect": false},
+      {"text": "The entire consumption (all units) is charged at the lower price.", "isCorrect": true},
+      {"text": "The customer is blocked from purchasing more units.", "isCorrect": false},
+      {"text": "The price remains the same but a rebate is issued later.", "isCorrect": false}
+    ],
+    "explanation": "In an all-units discount model, reaching the threshold means the discounted price is applied retroactively to every single unit purchased, not just the marginal units."
+  },
+  {
+    "module": 6,
+    "question": "Trade promotion is aimed at increasing sales in the short term by employing promotion schemes which effectively increases the customer awareness of the business and its products.",
+    "options": [
+      {"text": "True", "isCorrect": false},
+      {"text": "False", "isCorrect": true}
+    ],
+    "explanation": "TRAP QUESTION: Trade promotions are aimed at the distribution channel (retailers/wholesalers) to push the product, NOT at end-consumers to increase awareness. Therefore, the statement is false."
+  },
+  {
+    "module": 6,
+    "question": "Optimization shows how easy it is for the supplier and consumer to change their behavior and substitute another good.",
+    "options": [
+      {"text": "True", "isCorrect": false},
+      {"text": "False", "isCorrect": true}
+    ],
+    "explanation": "TRAP QUESTION: The statement describes 'Elasticity', not 'Optimization'. Optimization is about finding the best design relative to constraints."
+  },
+  {
+    "module": 6,
+    "question": "By default, the function 'optim' in R performs maximization.",
+    "options": [
+      {"text": "True", "isCorrect": false},
+      {"text": "False", "isCorrect": true}
+    ],
+    "explanation": "By default, the `optim` function in R is designed to perform minimization, not maximization."
+  },
+  {
+    "module": 6,
+    "question": "Which of the following is the only element of the marketing mix that strictly generates revenue?",
+    "options": [
+      {"text": "Promotion", "isCorrect": false},
+      {"text": "Product quality", "isCorrect": false},
+      {"text": "Price", "isCorrect": true},
+      {"text": "Place", "isCorrect": false}
+    ],
+    "explanation": "Price is the only element of the traditional 4Ps marketing mix that generates revenue; the others represent costs."
+  },
+  {
+    "module": 6,
+    "question": "If your advertising campaign reached 40% of your target market, and the average frequency of viewing was 3, what are your Gross Rating Points (GRP)?",
+    "options": [
+      {"text": "12", "isCorrect": false},
+      {"text": "120", "isCorrect": true},
+      {"text": "43", "isCorrect": false},
+      {"text": "1.33", "isCorrect": false}
+    ],
+    "explanation": "GRP is calculated as Reach multiplied by Frequency. 40 (Reach) x 3 (Frequency) = 120 GRP."
+  },
+  {
+    "module": 6,
+    "question": "What is the main functional difference between mutate() and summarise() in the dplyr package?",
+    "options": [
+      {"text": "mutate() filters rows, while summarise() selects columns.", "isCorrect": false},
+      {"text": "mutate() aggregates data to fewer rows, while summarise() adds new columns.", "isCorrect": false},
+      {"text": "mutate() adds new columns and keeps the same number of rows, while summarise() aggregates data to fewer rows.", "isCorrect": true},
+      {"text": "mutate() works only on numeric data, while summarise() works on character data.", "isCorrect": false}
+    ],
+    "explanation": "mutate() modifies or adds columns without dropping rows, whereas summarise() collapses multiple rows into a single summary row."
+  },
+  {
+    "module": 6,
+    "question": "How does R internally represent a factor variable?",
+    "options": [
+      {"text": "As character strings", "isCorrect": false},
+      {"text": "As logical (TRUE/FALSE) values", "isCorrect": false},
+      {"text": "As integers with associated labels (levels)", "isCorrect": true},
+      {"text": "As numeric continuous values", "isCorrect": false}
+    ],
+    "explanation": "Factors in R are stored as a vector of integer values under the hood, with a corresponding set of character values (levels) used when the factor is displayed."
+  },
+  {
+    "module": 6,
+    "question": "What is the primary limitation of the 'Bag-of-Tokens' approach in text mining?",
+    "options": [
+      {"text": "It is computationally very expensive.", "isCorrect": false},
+      {"text": "It requires extensive manual labeling of data.", "isCorrect": false},
+      {"text": "It loses all information about the original word order and immediate context.", "isCorrect": true},
+      {"text": "It cannot handle large volumes of text data.", "isCorrect": false}
+    ],
+    "explanation": "The Bag-of-Tokens (or Bag-of-Words) model breaks text down to individual word counts, completely ignoring syntax, word order, and context (e.g., 'not good' gets split into 'not' and 'good')."
+  },
+  {
+    "module": 6,
+    "question": "What is the 'Zero-Frequency Problem' in the Naive Bayes algorithm?",
+    "options": [
+      {"text": "It occurs when a feature appears too frequently, leading to overfitting.", "isCorrect": false},
+      {"text": "It occurs when a category in the training data has zero occurrences of a feature, leading to a zero probability that nullifies overall calculations.", "isCorrect": true},
+      {"text": "It occurs when the model predicts zero probability for all classes.", "isCorrect": false},
+      {"text": "It occurs when features are highly correlated.", "isCorrect": false}
+    ],
+    "explanation": "If a word never appears in a specific class during training, Naive Bayes assigns it a 0 probability. Because probabilities are multiplied, this wipes out the entire calculation. It is usually fixed with Add-1 (Laplace) smoothing."
+  },
+  {
+    "module": 6,
+    "question": "In the supply chain game case study discussed in the lecture, what counter-intuitive outcome was observed in Group 2 after communication was allowed?",
+    "options": [
+      {"text": "Group 2's performance improved significantly.", "isCorrect": false},
+      {"text": "Group 2's performance remained unchanged.", "isCorrect": false},
+      {"text": "Group 2's performance surprisingly deteriorated despite the ability to share information.", "isCorrect": true},
+      {"text": "Group 2 disbanded due to communication conflicts.", "isCorrect": false}
+    ],
+    "explanation": "SNA (Social Network Analysis) was used to investigate why Group 2's performance dropped after communication was opened up, highlighting that merely adding communication lines doesn't automatically improve structural efficiency."
+  },
+  {
+    "module": 6,
+    "question": "Which analytical technique involves creating hypothetical product options with varying attributes to gauge customer preferences when real-world data isn't available?",
+    "options": [
+      {"text": "Regression Analysis", "isCorrect": false},
+      {"text": "Factor Analysis", "isCorrect": false},
+      {"text": "Conjoint Analysis", "isCorrect": true},
+      {"text": "Market Basket Analysis", "isCorrect": false}
+    ],
+    "explanation": "Conjoint Analysis forces users to make trade-offs between different hypothetical product features, allowing analysts to extract the hidden value consumers place on each individual attribute."
+  },
+  {
+    "module": 6,
+    "question": "What are 'Economic Switching Barriers (ESB)' in the context of customer churn?",
+    "options": [
+      {"text": "Emotional or social costs of switching.", "isCorrect": false},
+      {"text": "The difficulty or complexity of the switching process itself.", "isCorrect": false},
+      {"text": "Monetary costs or losses associated with switching, such as contract termination fees.", "isCorrect": true},
+      {"text": "The lack of appealing alternatives in the market.", "isCorrect": false}
+    ],
+    "explanation": "Economic Switching Barriers specifically refer to direct financial disincentives to leaving a service, like cancellation fees or loss of accumulated loyalty points."
+  },
+  {
+    "module": 6,
+    "question": "In R, which logical operator would you use to select elements from a vector that are both greater than 15 AND less than 20?",
+    "options": [
+      {"text": "|", "isCorrect": false},
+      {"text": "!", "isCorrect": false},
+      {"text": "&", "isCorrect": true},
+      {"text": "==", "isCorrect": false}
+    ],
+    "explanation": "The single ampersand `&` is used as the element-wise logical AND operator in R."
+  },
+  {
+    "module": 6,
+    "question": "If you are running an advertising regression model (e.g., Sales ~ TV_Spend) and the p-value for TV_Spend is 0.40, what does this indicate?",
+    "options": [
+      {"text": "The advertising channel is highly significant.", "isCorrect": false},
+      {"text": "The advertising channel is driving a 40% increase in sales.", "isCorrect": false},
+      {"text": "The advertising channel is not statistically significant and likely doing nothing.", "isCorrect": true},
+      {"text": "You should increase spending on this channel immediately.", "isCorrect": false}
+    ],
+    "explanation": "A p-value greater than 0.05 indicates a lack of statistical significance, meaning the relationship observed is likely due to chance and the ad spend is not reliably driving sales."
+  },
+  
+  {
+    "module": 7,
+    "question": "What is Machine Learning helpful for in the context of personalization?",
+    "options": [
+      {"text": "Prediction of user behavior", "isCorrect": false},
+      {"text": "Filter irrelevant information", "isCorrect": false},
+      {"text": "Recommendation based on their choice", "isCorrect": false},
+      {"text": "All of the above", "isCorrect": true}
+    ],
+    "explanation": "Machine learning powers personalization by predicting behavior, filtering noise, and providing tailored recommendations."
+  },
+  {
+    "module": 7,
+    "question": "Which matrices are used in sequence alignment in which higher scores are given to more-similar characters, and lower or negative scores for dissimilar characters?",
+    "options": [
+      {"text": "Square", "isCorrect": false},
+      {"text": "Scalar", "isCorrect": false},
+      {"text": "Identity", "isCorrect": false},
+      {"text": "Similarity", "isCorrect": true}
+    ],
+    "explanation": "Similarity matrices assign scores based on how alike characters or items are."
+  },
+  {
+    "module": 7,
+    "question": "Function correlate.test() is used for association/correlation between paired samples.",
+    "options": [
+      {"text": "True", "isCorrect": false},
+      {"text": "False", "isCorrect": true}
+    ],
+    "explanation": "Trap question! The correct R function for this is cor.test(), not correlate.test()."
+  },
+  {
+    "module": 7,
+    "question": "Which function creates training and testing splits of data?",
+    "options": [
+      {"text": "correlation()", "isCorrect": false},
+      {"text": "strata()", "isCorrect": false},
+      {"text": "evaluationscheme()", "isCorrect": true},
+      {"text": "None of the above", "isCorrect": false}
+    ],
+    "explanation": "The evaluationscheme() function is specifically used to split data into training and testing sets for model validation."
+  },
+  {
+    "module": 7,
+    "question": "Which filtering technique suggests items to a user based on the reactions and preferences of similar users?",
+    "options": [
+      {"text": "Content-Based", "isCorrect": false},
+      {"text": "Collaborative", "isCorrect": true},
+      {"text": "Selective", "isCorrect": false},
+      {"text": "None of the above", "isCorrect": false}
+    ],
+    "explanation": "Collaborative filtering relies on 'collaborating' with data from other similar users, unlike content-based which looks at item attributes."
+  },
+  {
+    "module": 7,
+    "question": "What is the term for a matrix that contains very few non-zero elements?",
+    "options": [
+      {"text": "Sparse matrix", "isCorrect": true},
+      {"text": "Scalar matrix", "isCorrect": false},
+      {"text": "Identity matrix", "isCorrect": false},
+      {"text": "Similarity matrix", "isCorrect": false}
+    ],
+    "explanation": "In recommender systems, user-item rating matrices are typically 'sparse' because most users have not rated most items."
+  },
+  {
+    "module": 7,
+    "question": "Which of the following is a major drawback (con) of Collaborative Filtering?",
+    "options": [
+      {"text": "It traps users in a 'filter bubble'", "isCorrect": false},
+      {"text": "It requires the user to input their personal attributes", "isCorrect": false},
+      {"text": "It suffers from the 'Cold Start Problem' for new items", "isCorrect": true},
+      {"text": "It cannot find serendipitous or surprising recommendations", "isCorrect": false}
+    ],
+    "explanation": "Because it relies on other users' ratings, Collaborative Filtering cannot recommend a brand new item that no one has interacted with yet (Cold Start)."
+  },
+  {
+    "module": 8,
+    "question": "In Market Basket Analysis, what does it mean if the Lift value between two items (A -> B) is less than 1?",
+    "options": [
+      {"text": "They are frequently bought together", "isCorrect": false},
+      {"text": "They are completely independent of each other", "isCorrect": false},
+      {"text": "There is a negative association (they are likely substitutes)", "isCorrect": true},
+      {"text": "The rule is invalid due to low support", "isCorrect": false}
+    ],
+    "explanation": "Trap question! Lift > 1 means positive association. Lift = 1 means independent. Lift < 1 means buying one decreases the chance of buying the other."
+  },
+  {
+    "module": 8,
+    "question": "Which data mining technique is used by retailers to increase sales by better understanding customer co-purchasing patterns?",
+    "options": [
+      {"text": "Outlier analysis", "isCorrect": false},
+      {"text": "Matrix evaluation analysis", "isCorrect": false},
+      {"text": "Market basket analysis", "isCorrect": true},
+      {"text": "None of the above", "isCorrect": false}
+    ],
+    "explanation": "Market basket analysis looks at what items are placed in the 'shopping basket' together to find association rules."
+  },
+  {
+    "module": 8,
+    "question": "Function itemplot() is used to create an item frequency bar plot for inspecting the item frequency distribution for objects.",
+    "options": [
+      {"text": "True", "isCorrect": false},
+      {"text": "False", "isCorrect": true}
+    ],
+    "explanation": "Trap question! The correct function in the arules package is itemFrequencyPlot(), not itemplot()."
+  },
+  {
+    "module": 8,
+    "question": "In RFM Analysis, what does 'Frequency' represent?",
+    "options": [
+      {"text": "How recently a customer made a purchase", "isCorrect": false},
+      {"text": "How often a customer has transacted with the brand during a period", "isCorrect": true},
+      {"text": "The total amount of money spent by the customer", "isCorrect": false},
+      {"text": "The number of items in a single transaction", "isCorrect": false}
+    ],
+    "explanation": "Frequency measures the total number of transactions or interactions a customer has had with the brand over a set timeframe."
+  },
+  {
+    "module": 8,
+    "question": "Looking at monetary divided by frequency will indicate the average purchase amount.",
+    "options": [
+      {"text": "True", "isCorrect": true},
+      {"text": "False", "isCorrect": false}
+    ],
+    "explanation": "Total money spent (Monetary) divided by the number of transactions (Frequency) gives the average value per transaction."
+  },
+  {
+    "module": 8,
+    "question": "Which function reads a file in table format and creates a data frame from it?",
+    "options": [
+      {"text": "read()", "isCorrect": false},
+      {"text": "readtable()", "isCorrect": false},
+      {"text": "read.table()", "isCorrect": true},
+      {"text": "None of the above", "isCorrect": false}
+    ],
+    "explanation": "read.table() is the standard base R function for importing tabular data from a file into a Data Frame."
+  },
+  {
+    "module": 8,
+    "question": "Function is.date() is used to convert between character representations and objects of class date.",
+    "options": [
+      {"text": "True", "isCorrect": false},
+      {"text": "False", "isCorrect": true}
+    ],
+    "explanation": "The correct base R function to convert character representations to date objects is as.Date(), not is.date()."
+  },
+  {
+    "module": 7,
+    "question": "Which similarity metric is best used when you only have binary data (e.g., Bought = 1, Didn't Buy = 0)?",
+    "options": [
+      {"text": "Cosine Similarity", "isCorrect": false},
+      {"text": "Pearson Correlation", "isCorrect": false},
+      {"text": "Jaccard Similarity", "isCorrect": true},
+      {"text": "Euclidean Distance", "isCorrect": false}
+    ],
+    "explanation": "Jaccard Similarity is designed specifically for binary data, calculating the Intersection divided by the Union."
+  },
+  {
+    "module": 8,
+    "question": "In Association Rules, Confidence(Bread -> Milk) is always mathematically identical to Confidence(Milk -> Bread).",
+    "options": [
+      {"text": "True", "isCorrect": false},
+      {"text": "False", "isCorrect": true}
+    ],
+    "explanation": "Trap question! Confidence is directional. It represents the probability of buying B given you already bought A. Support is the same both ways, but Confidence is not."
+  },
+  {
+    "module": 7,
+    "question": "What is the primary difference between a Matrix and a Data Frame in R regarding data types?",
+    "options": [
+      {"text": "Matrices are 1-dimensional, Data Frames are 2-dimensional", "isCorrect": false},
+      {"text": "All elements in a Matrix must be of the same data type, while Data Frame columns can have different data types", "isCorrect": true},
+      {"text": "Data Frames are only for numeric data", "isCorrect": false},
+      {"text": "Matrices can store character data, Data Frames cannot", "isCorrect": false}
+    ],
+    "explanation": "Matrices enforce a single data type (homogenous), whereas Data Frames can mix types across different columns (heterogenous)."
+  },
+  {
+    "module": 7,
+    "question": "What does NA represent in R?",
+    "options": [
+      {"text": "Not Applicable", "isCorrect": false},
+      {"text": "No Action", "isCorrect": false},
+      {"text": "Not Available", "isCorrect": true},
+      {"text": "New Assignment", "isCorrect": false}
+    ],
+    "explanation": "NA stands for 'Not Available' and is used to represent missing values in R datasets."
+  },
+  {
+    "module": 8,
+    "question": "What is the primary purpose of Inverse Document Frequency (IDF) in TF-IDF calculation?",
+    "options": [
+      {"text": "To count how often a term appears in a document", "isCorrect": false},
+      {"text": "To upweight rare, distinctive words and downweight common words across a corpus", "isCorrect": true},
+      {"text": "To remove stopwords", "isCorrect": false},
+      {"text": "To identify grammatical relationships between words", "isCorrect": false}
+    ],
+    "explanation": "IDF penalizes words that appear in almost all documents (like 'the') and rewards words that are rare and distinct to specific documents."
+  },
+  {
+    "module": 7,
+    "question": "Why are Document Term Matrices (DTMs) typically stored as sparse matrices?",
+    "options": [
+      {"text": "To make them easier to read visually", "isCorrect": false},
+      {"text": "Because most elements are zero, reducing memory usage and computation time", "isCorrect": true},
+      {"text": "To hide sensitive information from the algorithm", "isCorrect": false},
+      {"text": "To allow for non-numeric data to be included", "isCorrect": false}
+    ],
+    "explanation": "In text mining, any given document only contains a tiny fraction of the total vocabulary in the corpus, resulting in a matrix mostly filled with zeros."
+  },
+  {
+    "module": 8,
+    "question": "What problem does the 'Naive' assumption in the Naive Bayes algorithm address?",
+    "options": [
+      {"text": "It simplifies calculations by assuming features are independent given the class", "isCorrect": true},
+      {"text": "It ensures all features are equally important", "isCorrect": false},
+      {"text": "It removes missing values from the dataset automatically", "isCorrect": false},
+      {"text": "It converts continuous variables into categorical ones", "isCorrect": false}
+    ],
+    "explanation": "Naive Bayes assumes that the presence of a particular feature in a class is unrelated to the presence of any other feature, drastically simplifying probability calculations."
+  },
+  {
+    "module": 8,
+    "question": "What is the primary purpose of Lemmatization/Stemming in the NLP preprocessing pipeline?",
+    "options": [
+      {"text": "To remove common words like 'the' and 'is'", "isCorrect": false},
+      {"text": "To identify the grammatical role of each word", "isCorrect": false},
+      {"text": "To reduce words to their base or root form to standardize analysis and accurately count frequencies", "isCorrect": true},
+      {"text": "To convert text into a bag-of-tokens", "isCorrect": false}
+    ],
+    "explanation": "Lemmatization and stemming ensure that words like 'running', 'runs', and 'ran' are all counted together under their root form 'run'."
+  },
+  {
+    "module": 7,
+    "question": "Which R function is used to display the first few rows (default 6) of a data frame?",
+    "options": [
+      {"text": "tail()", "isCorrect": false},
+      {"text": "str()", "isCorrect": false},
+      {"text": "head()", "isCorrect": true},
+      {"text": "View()", "isCorrect": false}
+    ],
+    "explanation": "The head() function is a standard way to quickly preview the top rows of a dataset."
+  },
+  {
+    "module": 8,
+    "question": "When calculating statistical functions like mean() or sd() in R, what argument should be used to ensure NA values do not cause the function to return NA?",
+    "options": [
+      {"text": "ignore.na = TRUE", "isCorrect": false},
+      {"text": "na.handle = TRUE", "isCorrect": false},
+      {"text": "na.rm = TRUE", "isCorrect": true},
+      {"text": "remove.na = TRUE", "isCorrect": false}
+    ],
+    "explanation": "na.rm stands for 'NA remove'. Setting it to TRUE tells R to ignore missing values when performing the mathematical calculation."
+  },
+  {
+    "module": 7,
+    "question": "A group of guitarists, anchors and singers are performing in an event. A data set containing information about their personal choices, similarities, and dissimilarities has been given. To do a further analysis, the first step will be:",
+    "options": [
+      {"text": "Anova", "isCorrect": false},
+      {"text": "Regression", "isCorrect": false},
+      {"text": "Clustering", "isCorrect": true},
+      {"text": "None of the above", "isCorrect": false}
+    ],
+    "explanation": "Clustering is the primary unsupervised learning technique used to group individuals based on similarities and dissimilarities before further analysis."
+  },
+  
+  {
+    "module": 9,
+    "question": "What does Customer Lifetime Value (CLV) represent?",
+    "options": [
+      {"text": "Total revenue from all customers", "isCorrect": false},
+      {"text": "Total net profit from a customer over their lifetime", "isCorrect": true},
+      {"text": "Customer acquisition cost", "isCorrect": false},
+      {"text": "Annual sales per customer", "isCorrect": false}
+    ],
+    "explanation": "CLV measures total net profit earned from a customer during their relationship."
+  },
+  {
+    "module": 9,
+    "question": "If CLV is $500, which statement is correct?",
+    "options": [
+      {"text": "Spend $600 to acquire the customer", "isCorrect": false},
+      {"text": "CAC should be less than $500", "isCorrect": true},
+      {"text": "CLV equals CAC", "isCorrect": false},
+      {"text": "CAC does not matter", "isCorrect": false}
+    ],
+    "explanation": "Customer Acquisition Cost must be lower than CLV."
+  },
+  {
+    "module": 9,
+    "question": "Churn refers to:",
+    "options": [
+      {"text": "Customer acquisition", "isCorrect": false},
+      {"text": "Customer leaving the business", "isCorrect": true},
+      {"text": "Customer satisfaction", "isCorrect": false},
+      {"text": "Customer segmentation", "isCorrect": false}
+    ],
+    "explanation": "Churn means customers leaving the service."
+  },
+  {
+    "module": 9,
+    "question": "Which algorithm is commonly used for churn prediction?",
+    "options": [
+      {"text": "K-Means", "isCorrect": false},
+      {"text": "Logistic Regression", "isCorrect": true},
+      {"text": "Apriori", "isCorrect": false},
+      {"text": "PCA", "isCorrect": false}
+    ],
+    "explanation": "Logistic regression is widely used for classification problems like churn."
+  },
+  {
+    "module": 9,
+    "question": "In a transition probability matrix, each row sums to:",
+    "options": [
+      {"text": "0", "isCorrect": false},
+      {"text": "1", "isCorrect": true},
+      {"text": "Depends on data", "isCorrect": false},
+      {"text": "Number of states", "isCorrect": false}
+    ],
+    "explanation": "Probabilities must sum to 1."
+  },
+
+  {
+    "module": 10,
+    "question": "Tokenization refers to:",
+    "options": [
+      {"text": "Removing stopwords", "isCorrect": false},
+      {"text": "Splitting text into words", "isCorrect": true},
+      {"text": "Converting to lowercase", "isCorrect": false},
+      {"text": "Stemming", "isCorrect": false}
+    ],
+    "explanation": "Tokenization splits sentences into words."
+  },
+  {
+    "module": 10,
+    "question": "Removing stopwords helps to:",
+    "options": [
+      {"text": "Increase dataset size", "isCorrect": false},
+      {"text": "Remove meaningless words", "isCorrect": true},
+      {"text": "Add context", "isCorrect": false},
+      {"text": "Increase TF-IDF", "isCorrect": false}
+    ],
+    "explanation": "Stopwords carry little meaning."
+  },
+  {
+    "module": 10,
+    "question": "A Document-Term Matrix (DTM) represents:",
+    "options": [
+      {"text": "Documents vs words frequency", "isCorrect": true},
+      {"text": "Words vs grammar rules", "isCorrect": false},
+      {"text": "Sentences vs topics", "isCorrect": false},
+      {"text": "Only numeric data", "isCorrect": false}
+    ],
+    "explanation": "Rows = documents, columns = words."
+  },
+  {
+    "module": 10,
+    "question": "TF-IDF gives high value to words that are:",
+    "options": [
+      {"text": "Common in all documents", "isCorrect": false},
+      {"text": "Frequent in one document but rare overall", "isCorrect": true},
+      {"text": "Rare in a document", "isCorrect": false},
+      {"text": "Stopwords", "isCorrect": false}
+    ],
+    "explanation": "Important words are rare globally but frequent locally."
+  },
+  {
+    "module": 10,
+    "question": "Which improves clustering performance?",
+    "options": [
+      {"text": "Dimension reduction", "isCorrect": true},
+      {"text": "Adding noise", "isCorrect": false},
+      {"text": "Removing features", "isCorrect": false},
+      {"text": "Increasing random data", "isCorrect": false}
+    ],
+    "explanation": "Reduces noise."
+  },
+
+  {
+    "module": 11,
+    "question": "Naive Bayes assumes:",
+    "options": [
+      {"text": "Features are dependent", "isCorrect": false},
+      {"text": "Features are independent", "isCorrect": true},
+      {"text": "Data is linear", "isCorrect": false},
+      {"text": "No noise exists", "isCorrect": false}
+    ],
+    "explanation": "Independence assumption."
+  },
+  {
+    "module": 11,
+    "question": "Zero-frequency problem occurs when:",
+    "options": [
+      {"text": "Data is empty", "isCorrect": false},
+      {"text": "Feature never appears in a class", "isCorrect": true},
+      {"text": "All values same", "isCorrect": false},
+      {"text": "Model fails", "isCorrect": false}
+    ],
+    "explanation": "Leads to zero probability."
+  },
+  {
+    "module": 11,
+    "question": "Laplace smoothing is used to:",
+    "options": [
+      {"text": "Normalize data", "isCorrect": false},
+      {"text": "Avoid zero probabilities", "isCorrect": true},
+      {"text": "Reduce dimensions", "isCorrect": false},
+      {"text": "Cluster data", "isCorrect": false}
+    ],
+    "explanation": "Adds 1 to avoid zero."
+  },
+  {
+    "module": 11,
+    "question": "Corpus refers to:",
+    "options": [
+      {"text": "Single document", "isCorrect": false},
+      {"text": "Collection of texts", "isCorrect": true},
+      {"text": "List of stopwords", "isCorrect": false},
+      {"text": "Matrix", "isCorrect": false}
+    ],
+    "explanation": "Corpus is a dataset of documents."
+  },
+  {
+    "module": 11,
+    "question": "ROC curve represents:",
+    "options": [
+      {"text": "Accuracy only", "isCorrect": false},
+      {"text": "Sensitivity vs specificity", "isCorrect": true},
+      {"text": "Error rate", "isCorrect": false},
+      {"text": "Precision", "isCorrect": false}
+    ],
+    "explanation": "Classifier evaluation."
+  },
+
+  {
+    "module": 12,
+    "question": "Degree centrality measures:",
+    "options": [
+      {"text": "Shortest paths", "isCorrect": false},
+      {"text": "Number of direct connections", "isCorrect": true},
+      {"text": "Bridge nodes", "isCorrect": false},
+      {"text": "Density", "isCorrect": false}
+    ],
+    "explanation": "Counts links."
+  },
+  {
+    "module": 12,
+    "question": "Closeness centrality measures:",
+    "options": [
+      {"text": "Direct connections", "isCorrect": false},
+      {"text": "Shortest distance to all nodes", "isCorrect": true},
+      {"text": "Bridges", "isCorrect": false},
+      {"text": "Edges", "isCorrect": false}
+    ],
+    "explanation": "Measures reach speed."
+  },
+  {
+    "module": 12,
+    "question": "Betweenness centrality identifies:",
+    "options": [
+      {"text": "Popular nodes", "isCorrect": false},
+      {"text": "Bridge nodes", "isCorrect": true},
+      {"text": "Isolated nodes", "isCorrect": false},
+      {"text": "Paths only", "isCorrect": false}
+    ],
+    "explanation": "Acts as connector."
+  },
+  {
+    "module": 12,
+    "question": "Structural hole refers to:",
+    "options": [
+      {"text": "Strong connection", "isCorrect": false},
+      {"text": "Missing connection", "isCorrect": true},
+      {"text": "Node failure", "isCorrect": false},
+      {"text": "Loop", "isCorrect": false}
+    ],
+    "explanation": "Gap in network."
+  },
+  {
+    "module": 12,
+    "question": "Fruchterman-Reingold algorithm is used for:",
+    "options": [
+      {"text": "Classification", "isCorrect": false},
+      {"text": "Graph visualization", "isCorrect": true},
+      {"text": "Regression", "isCorrect": false},
+      {"text": "Clustering", "isCorrect": false}
+    ],
+    "explanation": "Force-based layout."
+  }
+]

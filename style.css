@@ -1,0 +1,196 @@
+:root {
+    --bg-dark: #131F24;
+    --card-dark: #202F36;
+    --text-main: #FFFFFF;
+    --text-muted: #AFAFAF;
+    --green: #58CC02;
+    --green-shadow: #58A700;
+    --red: #FF4B4B;
+    --red-shadow: #EA2B2B;
+    --blue: #1CB0F6;
+    --blue-shadow: #1899D6;
+    --gray-border: #37464F;
+    --gray-hover: #2B3D46;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Nunito', sans-serif;
+    user-select: none; /* Prevents text highlighting on rapid tapping */
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#app-container {
+    width: 100%;
+    max-width: 600px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.screen {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+    padding: 20px;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* Typography */
+h1 { font-size: 28px; text-align: center; margin-top: 40px; margin-bottom: 30px; }
+h2 { font-size: 22px; margin-bottom: 24px; line-height: 1.4; }
+
+/* Buttons - The Duolingo 3D Effect */
+.duo-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 16px;
+    font-size: 18px;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    transition: all 0.1s ease;
+    margin-bottom: 16px;
+}
+
+.duo-btn:active {
+    transform: translateY(4px);
+    margin-bottom: 12px; /* Compensate for transform */
+}
+
+.primary { background: var(--green); color: white; box-shadow: 0 4px 0 var(--green-shadow); }
+.primary:active { box-shadow: 0 0 0 var(--green-shadow); }
+
+.secondary { background: var(--blue); color: white; box-shadow: 0 4px 0 var(--blue-shadow); }
+.secondary:active { box-shadow: 0 0 0 var(--blue-shadow); }
+
+.disabled { background: var(--gray-border); color: var(--text-muted); box-shadow: 0 4px 0 #202F36; cursor: not-allowed;}
+.disabled:active { transform: none; box-shadow: 0 4px 0 #202F36; margin-bottom: 16px;}
+
+/* Top Bar & Progress */
+.top-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.progress-bar-container {
+    flex-grow: 1;
+    height: 16px;
+    background: var(--card-dark);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#progress-bar {
+    height: 100%;
+    background: var(--green);
+    width: 0%;
+    border-radius: 8px;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Options Grid */
+#options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.option-card {
+    background: var(--bg-dark);
+    border: 2px solid var(--gray-border);
+    border-bottom: 4px solid var(--gray-border);
+    border-radius: 16px;
+    padding: 18px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--text-main);
+    transition: all 0.1s ease;
+}
+
+.option-card:hover { background: var(--gray-hover); }
+.option-card:active {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+}
+
+/* Selection States */
+.option-card.selected {
+    border-color: var(--blue);
+    background: rgba(28, 176, 246, 0.1);
+}
+
+.option-card.correct {
+    border-color: var(--green);
+    background: rgba(88, 204, 2, 0.1);
+    animation: pop 0.3s ease;
+}
+
+.option-card.wrong {
+    border-color: var(--red);
+    background: rgba(255, 75, 75, 0.1);
+    animation: shake 0.4s ease;
+}
+
+/* Bottom Bar */
+.bottom-bar {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 2px solid var(--gray-border);
+}
+
+/* Animations */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: var(--green);
+    top: 0;
+    animation: fall 1s linear forwards;
+    z-index: 999;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
